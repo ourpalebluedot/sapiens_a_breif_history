@@ -18,13 +18,42 @@
         "kg:joseon-dynasty",
         "kg:tokugawa-japan"
       ],
+      "abstraction_level": "institution",
+      "honest_signal": false,
       "confidence": "high",
       "sources": [
         "src:van-norden-introduction-confucianism-2011",
         "src:ames-hall-thinking-through-confucius-1987",
+        "src:wilson-on-human-nature-1978",
+        "src:wilson-social-conquest-2012",
         "src:wikidata-Q9581"
       ],
-      "tags": ["confucianism", "philosophy", "east-asia", "china", "governance", "ritual", "meritocracy"]
+      "tags": ["confucianism", "philosophy", "east-asia", "china", "governance", "ritual", "meritocracy"],
+      "edges": [
+        {
+          "edge_type": "constrained_by",
+          "source_node": "kg:confucianism",
+          "target_node": "kg:epigenetic-rule-dominance-hierarchy",
+          "sources": ["src:wilson-on-human-nature-1978"],
+          "note": "Confucianism encodes the dominance-hierarchy epigenetic rule into institutional form. Wilson: it did not invent hierarchy — it ritualised a biological predisposition."
+        },
+        {
+          "edge_type": "constrained_by",
+          "source_node": "kg:confucianism",
+          "target_node": "kg:epigenetic-rule-ingroup-favouritism",
+          "sources": ["src:wilson-social-conquest-2012"],
+          "note": "Filial piety extends kin-selection logic (in-group favouritism) up through family → clan → state, using fictive kinship vocabulary."
+        },
+        {
+          "edge_type": "influenced",
+          "source_node": "kg:confucianism",
+          "target_node": "kg:han-dynasty",
+          "mechanism": "teaching | institutional adoption",
+          "selection_level": "group",
+          "sources": ["src:loewe-cambridge-history-china-1986"],
+          "note": "The Han examination system spread Confucianism as a group-level coordination mechanism — it benefited the state's administrative cohesion even at the cost of individual intellectual diversity."
+        }
+      ]
     }
   ]
 }

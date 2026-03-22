@@ -44,7 +44,56 @@ sources:
     publisher: "Harvard University Press"
     isbn: "978-0674002357"
     confidence_boost: medium
-    note: "Sociobiological substrate for cultural evolution framing."
+    note: "Sociobiological substrate. Ch. 5 defines the social scale (band → empire) used in social_structure_type."
+
+  - id: src:wilson-on-human-nature-1978
+    type: book
+    title: "On Human Nature"
+    author: "Edward O. Wilson"
+    year: 1978
+    publisher: "Harvard University Press"
+    isbn: "978-0674634411"
+    confidence_boost: medium
+    note: "Pulitzer Prize. Biological basis of aggression, religion, sex, altruism. Source for honest_signal concept."
+
+  - id: src:lumsden-wilson-genes-mind-culture-1981
+    type: book
+    title: "Genes, Mind and Culture: The Coevolutionary Process"
+    author: "Charles J. Lumsden and Edward O. Wilson"
+    year: 1981
+    publisher: "Harvard University Press"
+    isbn: "978-9812562715"
+    confidence_boost: high
+    note: "Defines 'culturgen' and epigenetic rules. Primary source for EpigeneticRule node type and abstraction_level property."
+
+  - id: src:lumsden-wilson-promethean-fire-1983
+    type: book
+    title: "Promethean Fire: Reflections on the Origin of Mind"
+    author: "Charles J. Lumsden and Edward O. Wilson"
+    year: 1983
+    publisher: "Harvard University Press"
+    isbn: "978-0674715806"
+    note: "Accessible treatment of gene-culture coevolution. Good source for deep research prompts on EpigeneticRule nodes."
+
+  - id: src:wilson-consilience-1998
+    type: book
+    title: "Consilience: The Unity of Knowledge"
+    author: "Edward O. Wilson"
+    year: 1998
+    publisher: "Knopf"
+    isbn: "978-0679450771"
+    confidence_boost: medium
+    note: "Epistemological foundation for this project. Ch. 6–7 on epigenetic rules and the humanities."
+
+  - id: src:wilson-social-conquest-2012
+    type: book
+    title: "The Social Conquest of Earth"
+    author: "Edward O. Wilson"
+    year: 2012
+    publisher: "Liveright"
+    isbn: "978-0871404138"
+    confidence_boost: high
+    note: "Multilevel selection, eusociality, convergent evolution. Most directly relevant to graph design. Source for selection_regime and convergent_with edge."
 
   - id: src:wilson-meaning-of-human-existence-2014
     type: book

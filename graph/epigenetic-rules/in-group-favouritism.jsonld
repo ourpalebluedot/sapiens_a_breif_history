@@ -1,0 +1,30 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:epigenetic-rule-ingroup-favouritism",
+      "type": "EpigeneticRule",
+      "name": "In-Group Favouritism / Out-Group Hostility",
+      "aliases": ["Parochial Altruism", "Tribalism", "Us-vs-Them Bias"],
+      "description": "Of all the secondary epigenetic rules Wilson identified, this is the one with the most direct civilisational consequences. Across every culture ever studied — from Amazonian hunter-gatherers to Han bureaucrats to Roman senators — humans display a consistent and powerful bias toward members of their perceived in-group and hostility or indifference toward perceived out-groups. Wilson argued in The Social Conquest of Earth that this is not cultural prejudice wearing a biological costume. It is a direct product of the same multilevel selection pressures that made humans eusocial in the first place: groups that were more cohesive internally, and more aggressive externally, out-competed groups that were not. The rule is secondary — it operates at the cognitive and behavioural level, not the sensory level — and it is extraordinarily plastic in its cultural expression. The in-group can be defined as family, clan, tribe, city-state, nation, religion, race, class, or football team. The biology is indifferent to the label; it specifies only the structure of the bias. This plasticity is both the rule's great strength (it can be redirected to large-scale cooperation) and its great danger (it can be weaponised by any institution that offers a sufficiently vivid out-group). Every war, every genocide, every colonial project in this knowledge graph is in part an expression of this rule operating at civilisational scale.",
+      "rule_type": "secondary",
+      "biological_basis": "multilevel selection — groups with strong internal altruism and external hostility out-survived groups without this bias; kin selection extended to fictive kin via shared identity",
+      "cognitive_domain": "social cognition | moral intuition | identity formation",
+      "cross_cultural_evidence": true,
+      "cultural_expressions": [
+        "kg:confucianism",
+        "kg:han-dynasty",
+        "kg:roman-empire",
+        "kg:islamic-caliphate",
+        "kg:colonialism"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:wilson-social-conquest-2012",
+        "src:wilson-on-human-nature-1978",
+        "src:lumsden-wilson-genes-mind-culture-1981"
+      ],
+      "tags": ["epigenetic-rule", "secondary", "tribalism", "group-selection", "altruism", "warfare", "identity"]
+    }
+  ]
+}

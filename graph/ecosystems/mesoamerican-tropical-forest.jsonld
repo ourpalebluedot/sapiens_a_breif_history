@@ -1,0 +1,41 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:ecosystem-mesoamerican-forest",
+      "type": "Ecosystem",
+      "name": "Mesoamerican Tropical and Subtropical Forest",
+      "aliases": ["Maya Lowland Forest", "Petén Rainforest"],
+      "description": "The Mesoamerican forest is the ecological matrix from which Maya civilisation was carved and, ultimately, the ecological system whose degradation contributed to its collapse. The Maya lowlands — the Petén basin of Guatemala, the Yucatán Peninsula, and Belize — were covered by a dense tropical forest that the Maya transformed over two millennia into one of the most intensively managed landscapes in the ancient world. They cleared forest for milpa agriculture (the slash-and-burn polyculture of maize, beans, and squash), burned limestone for the plaster that coated their monumental architecture, and drained wetlands for raised-field cultivation. Wilson would note the ecological paradox the Maya embody: a civilisation sophisticated enough to track Venus to within minutes per year was simultaneously exhausting the forest ecosystem that sustained its agricultural surplus. Palaeoecological studies of lake sediments across the Maya region show a clear signal: as Classic Maya civilisation rose to its peak in the 7th–8th centuries CE, pollen records show dramatic forest clearance and soil erosion. Then, coinciding with the prolonged droughts of the Terminal Classic period (800–1000 CE), the agricultural system collapsed. The forest could not buffer the drought because it had already been reduced. The Maya collapse is Wilson's argument for ecological consilience in its most archaeologically legible form.",
+      "biome": "tropical and subtropical moist broadleaf forest",
+      "geo_region": "kg:mesoamerica",
+      "geo_point": { "lat": 16.5, "lng": -89.5 },
+      "carrying_capacity_estimate": 5000000,
+      "keystone_species": ["Zea mays (maize)", "Brosimum alicastrum (breadnut/ramón)", "Ceiba pentandra (kapok — sacred world-tree)", "White-tailed deer (Odocoileus virginianus)", "Jaguar (Panthera onca)"],
+      "temporal_range": { "start": -10000, "end": 1500 },
+      "confidence": "high",
+      "sources": [
+        "src:sharer-traxler-ancient-maya-2006",
+        "src:wilson-diversity-of-life-1992",
+        "src:wikidata-Q42308"
+      ],
+      "tags": ["ecosystem", "maya", "mesoamerica", "tropical-forest", "deforestation", "collapse", "americas"],
+      "edges": [
+        {
+          "edge_type": "ecological_dependency",
+          "source_node": "kg:maya-civilization",
+          "target_node": "kg:ecosystem-mesoamerican-forest",
+          "sources": ["src:sharer-traxler-ancient-maya-2006"]
+        },
+        {
+          "edge_type": "depleted",
+          "source_node": "kg:maya-civilization",
+          "target_node": "kg:ecosystem-mesoamerican-forest",
+          "mechanism": "deforestation",
+          "severity": "collapse-inducing",
+          "sources": ["src:sharer-traxler-ancient-maya-2006"]
+        }
+      ]
+    }
+  ]
+}

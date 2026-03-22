@@ -1,0 +1,31 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:epigenetic-rule-dominance-hierarchy",
+      "type": "EpigeneticRule",
+      "name": "Dominance Hierarchy Acceptance",
+      "aliases": ["Status Hierarchy Bias", "Social Rank Sensitivity"],
+      "description": "Wilson's reading of the primate behavioural literature — built on decades of field study by de Waal, Goodall, and others — is unambiguous: Homo sapiens carries a deep evolutionary predisposition to form, recognise, and operate within dominance hierarchies. This is a secondary epigenetic rule because it operates at the cognitive and behavioural level: humans are acutely sensitive to status signals (dress, speech pattern, physical bearing, material display), they rapidly and reliably infer rank from these signals, and they adjust their behaviour accordingly — deferring to perceived superiors and asserting dominance over perceived inferiors. The rule does not specify what the hierarchy should be based on. That is cultural. The rule specifies only that there will be a hierarchy and that individuals will track their position within it obsessively. This biological substrate explains why every complex society in the knowledge graph — from Mesopotamian city-states to the Confucian examination system to the Hindu caste structure to European feudalism — independently produced elaborate hierarchical institutions. These are not imitations of each other. They are convergent cultural expressions of the same underlying epigenetic rule. Wilson would note the supreme irony: egalitarian movements (Buddhism, early Christianity, socialism) are also expressions of this rule — they are revolts against illegitimate hierarchy by those whose position within it is unfavourable, not rejections of hierarchy as such.",
+      "rule_type": "secondary",
+      "biological_basis": "primate social evolution — status tracking improves individual fitness by optimising coalition formation and resource access; 50+ million years of primate hierarchy precedent",
+      "cognitive_domain": "social cognition | status perception | coalition formation",
+      "cross_cultural_evidence": true,
+      "cultural_expressions": [
+        "kg:confucianism",
+        "kg:mesopotamian-civilization",
+        "kg:ancient-egypt",
+        "kg:han-dynasty",
+        "kg:roman-empire",
+        "kg:caste-system-india"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:wilson-sociobiology-1975",
+        "src:wilson-on-human-nature-1978",
+        "src:wilson-social-conquest-2012"
+      ],
+      "tags": ["epigenetic-rule", "secondary", "hierarchy", "status", "dominance", "primate", "convergent-evolution"]
+    }
+  ]
+}

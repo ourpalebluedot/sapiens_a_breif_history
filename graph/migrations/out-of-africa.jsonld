@@ -35,9 +35,19 @@
         "src:oppenheimer-real-eve-2003",
         "src:templeton-ooafrica-2002",
         "src:stringer-origin-species-2011",
+        "src:wilson-social-conquest-2012",
         "src:wikidata-Q208460"
       ],
-      "tags": ["migration", "genetics", "paleolithic", "africa", "homo-sapiens", "toba"]
+      "tags": ["migration", "genetics", "paleolithic", "africa", "homo-sapiens", "toba"],
+      "edges": [
+        {
+          "edge_type": "constrained_by",
+          "source_node": "kg:out-of-africa-migration",
+          "target_node": "kg:epigenetic-rule-ingroup-favouritism",
+          "sources": ["src:wilson-social-conquest-2012"],
+          "note": "Wilson (The Social Conquest of Earth, Ch. 12): the tension between within-group altruism and between-group hostility is the engine of population dispersal. Each founding group that left Africa carried the in-group/out-group bias that would drive them to outcompete or displace prior inhabitants — including Neanderthals and Denisovans — wherever they spread."
+        }
+      ]
     }
   ]
 }

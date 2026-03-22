@@ -1,0 +1,41 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:ecosystem-tigris-euphrates",
+      "type": "Ecosystem",
+      "name": "Tigris-Euphrates Alluvial Floodplain",
+      "aliases": ["Mesopotamian Floodplain", "Fertile Crescent Core", "Land Between the Rivers"],
+      "description": "The Tigris-Euphrates alluvial floodplain is one of the most consequential ecosystems in human history — not because it was the richest, but because it was uniquely productive at human agricultural timescales combined with uniquely vulnerable to anthropogenic degradation. The annual floods deposited fine alluvial silt that made the soil extraordinarily fertile without requiring forest clearance. The rivers provided both irrigation water and a trade and communication network. The flat terrain made large-scale irrigation canal systems feasible. Together these features allowed Sumerian city-states to feed populations an order of magnitude larger than anything the surrounding desert could support. Wilson's ecological lens reveals the tragedy hidden in Mesopotamia's success: the same irrigation agriculture that made the civilisation possible was slowly poisoning its soil. Water drawn from the rivers carried dissolved salts. As it evaporated in the intense Mesopotamian heat, those salts were left behind. Over centuries — from roughly 2500 BCE to 1500 BCE — the salinity of Mesopotamian agricultural land rose steadily. Crop yields fell. Wheat, the more salt-sensitive crop, was gradually replaced by barley. Eventually even barley failed. Ancient soil surveys preserved in cuneiform tablets show the progression with heartbreaking precision. This is Wilson's consilience argument made concrete: you cannot understand Mesopotamian political history without this ecological substrate.",
+      "biome": "alluvial floodplain / semi-arid riparian",
+      "geo_region": "kg:west-asia",
+      "geo_point": { "lat": 32.0, "lng": 46.0 },
+      "carrying_capacity_estimate": 15000000,
+      "keystone_species": ["Triticum aestivum (wheat)", "Hordeum vulgare (barley)", "Date palm (Phoenix dactylifera)", "Aurochs (Bos primigenius)", "Onager (Equus hemionus)"],
+      "temporal_range": { "start": -8000, "end": 600 },
+      "confidence": "high",
+      "sources": [
+        "src:postgate-early-mesopotamia-1992",
+        "src:wilson-diversity-of-life-1992",
+        "src:wikidata-Q11768"
+      ],
+      "tags": ["ecosystem", "mesopotamia", "alluvial", "irrigation", "salinization", "fertile-crescent", "west-asia"],
+      "edges": [
+        {
+          "edge_type": "ecological_dependency",
+          "source_node": "kg:mesopotamian-civilization",
+          "target_node": "kg:ecosystem-tigris-euphrates",
+          "sources": ["src:postgate-early-mesopotamia-1992"]
+        },
+        {
+          "edge_type": "depleted",
+          "source_node": "kg:mesopotamian-civilization",
+          "target_node": "kg:ecosystem-tigris-euphrates",
+          "mechanism": "soil-salinization",
+          "severity": "severe",
+          "sources": ["src:postgate-early-mesopotamia-1992"]
+        }
+      ]
+    }
+  ]
+}

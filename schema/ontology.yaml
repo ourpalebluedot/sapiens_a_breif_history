@@ -11,14 +11,32 @@
 # ============================================================
 
 meta:
-  version: "0.1.0"
+  version: "0.2.0"
   created: "2026-03-22"
+  updated: "2026-03-22"
   description: >
     Ontology for a knowledge graph of human cultural evolution,
     from Homo sapiens emergence (~300,000 BCE) to present.
     Civilizations, events, technologies, people, and ideas are
     typed nodes connected by typed edges, with geospatial
     coordinates and provenance on every claim.
+  hierarchy_type: typological_ontology
+  hierarchy_note: >
+    This is a TYPOLOGICAL ontology (grouping by trait similarity),
+    not a phylogenetic cladogram. Civilizations like Maya and
+    Mesopotamia are not related by descent — they represent
+    convergent cultural evolution under analogous ecological and
+    cognitive pressures. Use the 'convergent_with' edge type to
+    mark parallel independent development. Use 'gave_rise_to' for
+    actual cultural descent relationships.
+    (Wilson, The Social Conquest of Earth, 2012, Ch. 6)
+  abstraction_note: >
+    This graph operates primarily at the culturgen_complex and
+    institution levels of abstraction, NOT at the individual
+    culturgen level. A node like 'Writing' or 'Confucianism'
+    represents a complex of thousands of individual culturgens
+    (Lumsden & Wilson, Genes Mind and Culture, 1981). This is a
+    deliberate design choice for tractability, not a category error.
 
 # ============================================================
 # NODE TYPE HIERARCHY
@@ -64,15 +82,65 @@ node_types:
     supertype: Place
     description: "A broad geographic region (e.g. Mesoamerica, Sub-Saharan Africa)."
 
+  # ── ECOSYSTEM ─────────────────────────────────────────────
+  Ecosystem:
+    supertype: Entity
+    description: >
+      A biological community and its physical environment. Wilson's
+      consilience demand: no civilization exists without an ecological
+      substrate; most collapses are ecologically mediated.
+      (Wilson, The Diversity of Life, 1992; Half-Earth, 2016)
+    introduced_properties:
+      - biome                      # e.g. "alluvial plain", "tropical rainforest", "steppe", "savanna"
+      - geo_region                 # region ID from regions.geojson
+      - geo_polygon                # GeoJSON polygon (optional, for precision)
+      - carrying_capacity_estimate # approximate human population ceiling (integer)
+      - keystone_species           # list of species critical to this ecosystem
+      - temporal_range             # {start: int, end: int} — when this ecosystem existed/was relevant
+
+  # ── EPIGENETIC RULE ───────────────────────────────────────
+  EpigeneticRule:
+    supertype: Entity
+    description: >
+      A genetically encoded bias in perception, learning, or behaviour
+      that constrains which cultural forms emerge. Wilson & Lumsden
+      (Genes, Mind and Culture, 1981) distinguish two levels:
+      PRIMARY rules filter raw sensory data before consciousness
+      (e.g. colour categorisation, face recognition);
+      SECONDARY rules bias cognitive and behavioural choices
+      (e.g. incest avoidance, in-group favouritism, dominance hierarchy
+      acceptance). Every Idea and Technology node in the graph is
+      constrained by at least one epigenetic rule. This is the layer
+      that grounds cultural evolution in biology and prevents the
+      humanities error of treating culture as causally autonomous.
+      (Wilson, Consilience, 1998, Ch. 6–7)
+    introduced_properties:
+      - rule_type           # primary | secondary
+      - biological_basis    # e.g. "kin selection", "reciprocal altruism", "predator avoidance"
+      - cognitive_domain    # e.g. "social cognition", "sensory processing", "moral intuition"
+      - cross_cultural_evidence  # boolean — is this rule documented across unrelated cultures?
+      - cultural_expressions     # list of Idea/Technology IDs that instantiate this rule
+
   # ── CIVILIZATION / CULTURE ────────────────────────────────
   Collective:
     supertype: Entity
     description: "Any group of humans organised at scale."
     introduced_properties:
-      - temporal_range   # {start: int, end: int | "present"} — negative = BCE
-      - geographic_core  # geo point or region ID of heartland
-      - population_est   # estimated population at peak (integer)
-      - social_structure # e.g. band, chiefdom, state, empire
+      - temporal_range        # {start: int, end: int | "present"} — negative = BCE
+      - geographic_core       # geo point or region ID of heartland
+      - population_est        # estimated population at peak (integer)
+      - social_structure_type # band | tribe | chiefdom | state | empire
+        # Wilson's Sociobiology (1975) Ch. 5 sociobiological scale:
+        #   band:     15–150, kin-based, egalitarian, reciprocal altruism dominant
+        #   tribe:    150–2000, suprafamilial bonds, weak hierarchy
+        #   chiefdom: 2000–20000, hereditary hierarchy, tribute economy
+        #   state:    20000+, bureaucratic, coercive monopoly on violence
+        #   empire:   multi-state, heterogeneous populations, administered
+      - selection_regime      # individual-dominant | group-dominant | multilevel
+        # Wilson's multilevel selection axis (The Social Conquest of Earth, 2012).
+        # individual-dominant: traits favoured that benefit the individual at group cost
+        # group-dominant: traits favoured that benefit group even at individual cost
+        # multilevel: both levels operating with visible tension (most civilizations)
 
   Civilization:
     supertype: Collective
@@ -142,6 +210,22 @@ node_types:
       - collapsed_entity  # ID of Collective
       - collapse_type     # conquest | environmental | economic | epidemic | internal
 
+  EcologicalCollapseEvent:
+    supertype: CollapseEvent
+    description: >
+      Civilizational collapse driven primarily by ecological degradation.
+      Wilson (The Diversity of Life, 1992; The Future of Life, 2002) argues
+      that ecological collapse is the most undermodelled driver of historical
+      civilizational failure. Deforestation, soil salinization, drought, and
+      overhunting are material causal chains, not metaphors.
+      Examples: Indus Valley (~1900 BCE, monsoon failure/drought),
+      Maya collapse (800–900 CE, drought + deforestation),
+      Mesopotamian soil salinization (gradual, 2500–1500 BCE).
+    introduced_properties:
+      - mechanism         # deforestation | salinization | drought | soil-exhaustion | overhunting | epidemic
+      - ecosystem_affected  # Ecosystem node ID
+      - anthropogenic     # boolean — did the Collective contribute to its own ecological collapse?
+
   RevolutionEvent:
     supertype: Event
     description: >
@@ -149,19 +233,29 @@ node_types:
       or cognition. Harari's 'revolutions' framework:
       Cognitive, Agricultural, Scientific, Industrial.
     introduced_properties:
-      - revolution_type  # cognitive | agricultural | urban | axial | scientific | industrial | digital
-      - spread_from      # Place or Collective ID of origin
+      - revolution_type   # cognitive | agricultural | urban | axial | scientific | industrial | digital
+      - spread_from       # Place or Collective ID of origin
+      - transition_type   # phase_transition | gradual_diffusion | convergent_emergence
+        # phase_transition: discontinuous, rapid, threshold-crossing (Cognitive Revolution)
+        # gradual_diffusion: continuous spread across space and time (agriculture across Europe)
+        # convergent_emergence: independent parallel development under similar pressures
+        # (Wilson, The Social Conquest of Earth, 2012 — major evolutionary transitions)
+      - selection_driver  # ecological | cognitive | demographic | technological | mixed
 
   # ── TECHNOLOGY ────────────────────────────────────────────
   Technology:
     supertype: Entity
     description: "A tool, technique, or system developed by humans."
     introduced_properties:
-      - invented_date    # approximate date
-      - invented_by      # Collective or Person ID
-      - invented_at      # Place or Site ID
-      - category         # subsistence | communication | military | symbolic | organisational
-      - spread_to        # list of Collective IDs that adopted it
+      - invented_date      # approximate date
+      - invented_by        # Collective or Person ID
+      - invented_at        # Place or Site ID
+      - category           # subsistence | communication | military | symbolic | organisational
+      - spread_to          # list of Collective IDs that adopted it
+      - abstraction_level  # culturgen_complex | institution | worldview
+        # (Lumsden & Wilson, Genes Mind and Culture, 1981)
+      - honest_signal      # true | false | null
+        # See Idea.honest_signal — same distinction applies to technologies.
 
   # ── IDEA / CONCEPT ────────────────────────────────────────
   Idea:
@@ -169,12 +263,21 @@ node_types:
     description: >
       An abstract construct — religion, ideology, myth, legal system,
       philosophical school. Wilson would call these 'culturgens';
-      Harari calls them 'inter-subjective realities.'
+      Harari calls them 'inter-subjective realities.' Every Idea node
+      operates at the culturgen_complex or institution abstraction level
+      and is constrained by at least one EpigeneticRule (see ontology meta).
     introduced_properties:
-      - idea_type        # religion | mythology | philosophy | legal | economic | political
-      - originated_in    # Collective or Place ID
-      - date_emerged     # approximate
-      - adherents        # list of Collective IDs that adopted it
+      - idea_type          # religion | mythology | philosophy | legal | economic | political
+      - originated_in      # Collective or Place ID
+      - date_emerged       # approximate
+      - adherents          # list of Collective IDs that adopted it
+      - abstraction_level  # culturgen_complex | institution | worldview
+        # (Lumsden & Wilson, Genes Mind and Culture, 1981)
+      - honest_signal      # true | false | null
+        # Wilson (On Human Nature, 1978, Ch. 5): honest signals are costly
+        # cultural displays that reliably indicate individual/group fitness.
+        # Runaway traits (honest_signal: false) spread despite individual cost,
+        # maintained by group selection or conformity pressure.
 
   # ── PERSON ────────────────────────────────────────────────
   Person:
@@ -230,12 +333,21 @@ edge_types:
     domain: Entity
     range: Entity
     properties:
-      - mechanism  # trade | conquest | diffusion | teaching
+      - mechanism        # trade | conquest | diffusion | teaching
+      - selection_level  # individual | group | multilevel | unclear
+        # Wilson (On Human Nature, 1978; The Social Conquest of Earth, 2012):
+        # the level of selection that maintained this cultural trait in the
+        # receiving collective. Individual = adopter benefits personally.
+        # Group = group benefits even at individual cost.
+        # Multilevel = both levels operating simultaneously.
 
   adopted:
     description: "A collective adopted a technology or idea from another."
     domain: Collective
     range: [Technology, Idea]
+    properties:
+      - selection_level  # individual | group | multilevel | unclear
+        # Same as influenced.selection_level — why was this adopted?
 
   traded_with:
     description: "Two collectives had trade relations."
@@ -248,6 +360,55 @@ edge_types:
     description: "Military conquest."
     domain: Collective
     range: [Collective, Place]
+
+  # Biological substrate
+  constrained_by:
+    description: >
+      An Idea or Technology is constrained by an epigenetic rule.
+      This edge represents Wilson's core consilience claim: cultural
+      forms are not arbitrary — they are channelled by genetically
+      encoded biases in human cognition and behaviour.
+      (Lumsden & Wilson, Genes Mind and Culture, 1981, Ch. 2–4)
+    domain: [Idea, Technology]
+    range: EpigeneticRule
+
+  # Ecological relations
+  ecological_dependency:
+    description: >
+      A Collective depended on this ecosystem for subsistence, water,
+      or other survival-critical resources. Wilson's argument: every
+      civilisation has an ecological substrate that defines its
+      carrying capacity and its vulnerability.
+    domain: Collective
+    range: Ecosystem
+
+  depleted:
+    description: >
+      A Collective degraded or depleted this ecosystem through
+      overexploitation. Wilson (Half-Earth, 2016): anthropogenic
+      ecological depletion is the primary threat to civilisational
+      continuity, historically and presently.
+    domain: Collective
+    range: Ecosystem
+    properties:
+      - mechanism  # deforestation | overhunting | soil-salinization | overfishing | pollution
+      - severity   # partial | severe | collapse-inducing
+
+  # Convergent evolution
+  convergent_with:
+    description: >
+      Two entities independently arrived at similar cultural forms
+      under analogous selection pressures — convergent cultural
+      evolution. Wilson (The Social Conquest of Earth, 2012, Ch. 6):
+      just as eusociality evolved independently in ants, termites,
+      and primates, complex institutions (writing, zero, pyramidal
+      monumental architecture) emerged independently in unrelated
+      civilisations under similar ecological and cognitive constraints.
+    domain: Entity
+    range: Entity
+    properties:
+      - trait              # the shared cultural trait (e.g. "writing", "zero", "pyramid")
+      - selection_pressure # the shared driver (e.g. "administrative complexity", "astronomical observation")
 
   # Membership
   member_of:
