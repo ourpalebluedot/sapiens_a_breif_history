@@ -1,0 +1,30 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:confucianism",
+      "type": "Idea",
+      "name": "Confucianism",
+      "aliases": ["Ruism", "Rujia", "Kongzi's Teaching"],
+      "description": "Confucianism is not simply a philosophy — it is the operating system of East Asian civilisation for over two millennia. Founded on the teachings of Kong Qiu (Confucius, 551–479 BCE) during the chaos of the Spring and Autumn Period, it offered a secular answer to the question: how do humans live together without killing each other? Its answer was ritual, hierarchy, and cultivated virtue — not the virtue of warriors or priests, but of educated gentlemen who governed by moral example. The genius of the Han dynasty was to institutionalise Confucianism as the basis of state examinations, meaning that access to power required mastery of its texts. For Wilson, Confucianism is an extraordinary example of a culturally encoded prosocial behavioural suite: filial piety mimics kin-selection logic, and the examination meritocracy selects for delayed gratification and group loyalty. For Harari, it is one of the most enduring inter-subjective realities ever constructed — an imagined order so thoroughly internalised that its adherents experienced it not as fiction but as nature itself.",
+      "idea_type": "philosophy",
+      "originated_in": "kg:zhou-dynasty-china",
+      "date_emerged": { "point": -500 },
+      "adherents": [
+        "kg:han-dynasty",
+        "kg:tang-dynasty",
+        "kg:song-dynasty",
+        "kg:korean-three-kingdoms",
+        "kg:joseon-dynasty",
+        "kg:tokugawa-japan"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:van-norden-introduction-confucianism-2011",
+        "src:ames-hall-thinking-through-confucius-1987",
+        "src:wikidata-Q9581"
+      ],
+      "tags": ["confucianism", "philosophy", "east-asia", "china", "governance", "ritual", "meritocracy"]
+    }
+  ]
+}

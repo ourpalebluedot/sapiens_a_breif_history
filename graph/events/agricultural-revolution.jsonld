@@ -1,0 +1,42 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:agricultural-revolution",
+      "type": "RevolutionEvent",
+      "name": "The Agricultural Revolution",
+      "aliases": ["Neolithic Revolution", "Food Production Revolution"],
+      "description": "Around 10,000 BCE, in multiple places independently and almost simultaneously in geological terms, humans began doing something no animal had ever done: deliberately cultivating plants and domesticating animals. Harari's provocative thesis is that wheat domesticated us more than we domesticated wheat — that farmers worked longer, ate worse, and lived more disease-ridden lives than the foragers they replaced. E.O. Wilson would add an evolutionary irony: agriculture allowed population densities that selected for the very cognitive traits (deferred gratification, hierarchy tolerance, tribalism) that made civilisation possible but individual freedom rarer. The revolution happened independently in the Fertile Crescent, China's Yellow River, Mesoamerica, New Guinea, and several African centres — a remarkable convergence that suggests deep environmental and social pressures were at work.",
+      "date": { "start": -10000, "end": -3000 },
+      "location": {
+        "geo_point": { "lat": 36.0, "lng": 38.0 },
+        "geo_region": "kg:west-asia",
+        "note": "Primary locus: Fertile Crescent. Independent origins also in China, Mesoamerica, New Guinea, Sub-Saharan Africa"
+      },
+      "revolution_type": "agricultural",
+      "spread_from": "kg:fertile-crescent",
+      "participants": [
+        "kg:natufian-culture",
+        "kg:pre-pottery-neolithic-a",
+        "kg:yangshao-culture",
+        "kg:archaic-mesoamerican-cultures"
+      ],
+      "outcomes": [
+        "kg:mesopotamian-civilization",
+        "kg:ancient-egypt",
+        "kg:indus-valley-civilization",
+        "kg:yellow-river-civilization",
+        "kg:olmec-civilization"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:harari-sapiens-2011",
+        "src:diamond-guns-germs-steel-1997",
+        "src:bar-yosef-natufian-1998",
+        "src:piperno-origins-agriculture-2011",
+        "src:wikidata-Q188507"
+      ],
+      "tags": ["agriculture", "neolithic", "domestication", "fertile-crescent", "food-production", "population-growth"]
+    }
+  ]
+}

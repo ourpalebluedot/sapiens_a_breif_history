@@ -1,0 +1,337 @@
+# ============================================================
+# KNOWLEDGE GRAPH ONTOLOGY
+# A Brief History of Everything — Cultural Evolution
+# Framing: Yuval Noah Harari (narrative macro-history)
+#          + E.O. Wilson (sociobiological substrate)
+# ============================================================
+# This file defines the TYPE HIERARCHY (clade tree) for all
+# nodes in the graph. Think of it as the "taxonomy of history."
+# Every node in /graph/** must declare an @type that resolves
+# to one of the leaf or branch types below.
+# ============================================================
+
+meta:
+  version: "0.1.0"
+  created: "2026-03-22"
+  description: >
+    Ontology for a knowledge graph of human cultural evolution,
+    from Homo sapiens emergence (~300,000 BCE) to present.
+    Civilizations, events, technologies, people, and ideas are
+    typed nodes connected by typed edges, with geospatial
+    coordinates and provenance on every claim.
+
+# ============================================================
+# NODE TYPE HIERARCHY
+# Format: each type lists its parent (supertype) and
+# the properties it introduces. Leaf types are used on nodes.
+# ============================================================
+
+node_types:
+
+  # ── ROOT ──────────────────────────────────────────────────
+  Entity:
+    supertype: null
+    description: "Root type. Every node in the graph is an Entity."
+    required_properties:
+      - id           # unique slug, e.g. "maya-civilization"
+      - name         # human-readable label
+      - type         # must match a type in this ontology
+    optional_properties:
+      - aliases      # alternative names
+      - description  # Harari-style prose summary
+      - sources      # list of source IDs from bibliography.yaml
+      - confidence   # low | medium | high
+      - tags         # free-form keyword list
+
+  # ── PLACE ─────────────────────────────────────────────────
+  Place:
+    supertype: Entity
+    description: "A geographic location or region."
+    introduced_properties:
+      - geo          # GeoJSON geometry (point or polygon)
+      - geo_region   # reference to regions.geojson feature ID
+      - elevation_m  # metres above sea level (optional)
+
+  Site:
+    supertype: Place
+    description: "An archaeological or historically significant site."
+    introduced_properties:
+      - site_type    # e.g. settlement, burial, cave, monument
+      - excavated    # boolean
+      - dating_method # e.g. radiocarbon, stratigraphy, dendrochronology
+
+  Region:
+    supertype: Place
+    description: "A broad geographic region (e.g. Mesoamerica, Sub-Saharan Africa)."
+
+  # ── CIVILIZATION / CULTURE ────────────────────────────────
+  Collective:
+    supertype: Entity
+    description: "Any group of humans organised at scale."
+    introduced_properties:
+      - temporal_range   # {start: int, end: int | "present"} — negative = BCE
+      - geographic_core  # geo point or region ID of heartland
+      - population_est   # estimated population at peak (integer)
+      - social_structure # e.g. band, chiefdom, state, empire
+
+  Civilization:
+    supertype: Collective
+    description: "A large-scale, complex society with shared culture and institutions."
+    introduced_properties:
+      - successor_to     # list of Collective IDs this emerged from
+      - contemporaries   # list of Collective IDs active at same time
+      - writing_system   # boolean or system name
+      - primary_subsistence # foraging | pastoralism | agriculture | mixed
+
+  Culture:
+    supertype: Collective
+    description: >
+      A distinct cultural group, often without full state apparatus.
+      May be a sub-group of a Civilization or a precursor.
+    introduced_properties:
+      - parent_civilization  # optional Civilization ID
+
+  Band:
+    supertype: Collective
+    description: >
+      A small, mobile foraging group. The dominant social unit
+      for ~290,000 of the ~300,000 years of Homo sapiens existence.
+    introduced_properties:
+      - mobility     # nomadic | semi-nomadic | sedentary
+
+  # ── EVENT ─────────────────────────────────────────────────
+  Event:
+    supertype: Entity
+    description: "A discrete or bounded occurrence in history."
+    introduced_properties:
+      - date         # {point: int} or {start: int, end: int} — negative = BCE
+      - location     # geo point or Site/Region ID
+      - participants # list of Entity IDs involved
+      - outcomes     # list of Entity IDs that resulted from this event
+
+  MigrationEvent:
+    supertype: Event
+    description: "A movement of a human population across geography."
+    introduced_properties:
+      - origin       # Place or Collective ID
+      - destination  # Place or Collective ID
+      - route_geo    # GeoJSON LineString for the route
+      - population_est # estimated number of migrants
+      - cause        # e.g. climate, conflict, resource-seeking
+
+  ContactEvent:
+    supertype: Event
+    description: >
+      First or significant contact between two previously isolated
+      or distinct cultures/civilizations. Often a hinge point in
+      cultural evolution (cf. Harari's 'Cognitive Revolution' spread).
+    introduced_properties:
+      - cultures_in_contact  # list of exactly 2+ Collective IDs
+      - contact_type         # trade | conquest | colonization | diffusion | marriage
+
+  FoundingEvent:
+    supertype: Event
+    description: "The establishment of a civilization, city, state, or institution."
+    introduced_properties:
+      - founded_entity  # ID of the Collective or Place founded
+
+  CollapseEvent:
+    supertype: Event
+    description: "The dissolution or significant decline of a civilization or culture."
+    introduced_properties:
+      - collapsed_entity  # ID of Collective
+      - collapse_type     # conquest | environmental | economic | epidemic | internal
+
+  RevolutionEvent:
+    supertype: Event
+    description: >
+      A rapid, large-scale shift in human organisation, technology,
+      or cognition. Harari's 'revolutions' framework:
+      Cognitive, Agricultural, Scientific, Industrial.
+    introduced_properties:
+      - revolution_type  # cognitive | agricultural | urban | axial | scientific | industrial | digital
+      - spread_from      # Place or Collective ID of origin
+
+  # ── TECHNOLOGY ────────────────────────────────────────────
+  Technology:
+    supertype: Entity
+    description: "A tool, technique, or system developed by humans."
+    introduced_properties:
+      - invented_date    # approximate date
+      - invented_by      # Collective or Person ID
+      - invented_at      # Place or Site ID
+      - category         # subsistence | communication | military | symbolic | organisational
+      - spread_to        # list of Collective IDs that adopted it
+
+  # ── IDEA / CONCEPT ────────────────────────────────────────
+  Idea:
+    supertype: Entity
+    description: >
+      An abstract construct — religion, ideology, myth, legal system,
+      philosophical school. Wilson would call these 'culturgens';
+      Harari calls them 'inter-subjective realities.'
+    introduced_properties:
+      - idea_type        # religion | mythology | philosophy | legal | economic | political
+      - originated_in    # Collective or Place ID
+      - date_emerged     # approximate
+      - adherents        # list of Collective IDs that adopted it
+
+  # ── PERSON ────────────────────────────────────────────────
+  Person:
+    supertype: Entity
+    description: "A historically significant individual."
+    introduced_properties:
+      - birth_date       # integer (negative = BCE)
+      - death_date       # integer or null
+      - birth_place      # Place ID
+      - associated_with  # list of Collective IDs
+      - wikidata_id      # e.g. Q12345
+      - roles            # list: e.g. [ruler, philosopher, general]
+
+# ============================================================
+# EDGE TYPE HIERARCHY
+# Edges are typed relationships between nodes.
+# Each edge records: source, target, type, date (optional),
+# and sources (provenance).
+# ============================================================
+
+edge_types:
+
+  # Temporal / causal
+  preceded_by:
+    description: "This entity came after the target entity."
+    domain: Entity
+    range: Entity
+
+  gave_rise_to:
+    description: "This entity was a direct cultural or evolutionary ancestor."
+    domain: Collective
+    range: Collective
+
+  caused:
+    description: "This event or condition caused the target event or condition."
+    domain: Entity
+    range: Event
+
+  # Spatial
+  located_at:
+    description: "This entity's primary location."
+    domain: [Collective, Event, Person]
+    range: [Place, Site, Region]
+
+  originated_from:
+    description: "This entity emerged from this place."
+    domain: [Collective, Technology, Idea]
+    range: Place
+
+  # Cultural transmission
+  influenced:
+    description: "Cultural, technological, or intellectual influence."
+    domain: Entity
+    range: Entity
+    properties:
+      - mechanism  # trade | conquest | diffusion | teaching
+
+  adopted:
+    description: "A collective adopted a technology or idea from another."
+    domain: Collective
+    range: [Technology, Idea]
+
+  traded_with:
+    description: "Two collectives had trade relations."
+    domain: Collective
+    range: Collective
+    properties:
+      - goods      # list of commodities
+
+  conquered:
+    description: "Military conquest."
+    domain: Collective
+    range: [Collective, Place]
+
+  # Membership
+  member_of:
+    description: "A person was a member/leader of a collective."
+    domain: Person
+    range: Collective
+
+  subgroup_of:
+    description: "A culture or band is a subgroup of a larger civilization."
+    domain: Collective
+    range: Collective
+
+# ============================================================
+# CONFIDENCE LEVELS
+# Every node and edge should declare a confidence level based
+# on the quality of its sources.
+# ============================================================
+
+confidence_levels:
+  high:
+    description: "Supported by peer-reviewed archaeology or primary historical sources."
+  medium:
+    description: "Supported by consensus secondary sources (Wikidata, textbooks)."
+  low:
+    description: "Reconstructed, inferred, or based on a single source."
+  speculative:
+    description: "Hypothesised. Useful for deep prehistory nodes."
+
+# ============================================================
+# GEOGRAPHIC REGIONS
+# Top-level regions used to organise the graph.
+# Each corresponds to a feature in /geo/regions.geojson
+# ============================================================
+
+regions:
+  - id: africa
+    label: "Africa"
+  - id: east-africa
+    label: "East Africa"
+    parent: africa
+  - id: sub-saharan-africa
+    label: "Sub-Saharan Africa"
+    parent: africa
+  - id: north-africa
+    label: "North Africa"
+    parent: africa
+  - id: europe
+    label: "Europe"
+  - id: western-europe
+    label: "Western Europe"
+    parent: europe
+  - id: eastern-europe
+    label: "Eastern Europe"
+    parent: europe
+  - id: asia
+    label: "Asia"
+  - id: east-asia
+    label: "East Asia"
+    parent: asia
+  - id: south-asia
+    label: "South Asia"
+    parent: asia
+  - id: southeast-asia
+    label: "Southeast Asia"
+    parent: asia
+  - id: central-asia
+    label: "Central Asia"
+    parent: asia
+  - id: west-asia
+    label: "West Asia / Levant / Mesopotamia"
+    parent: asia
+  - id: americas
+    label: "The Americas"
+  - id: mesoamerica
+    label: "Mesoamerica"
+    parent: americas
+  - id: south-america
+    label: "South America"
+    parent: americas
+  - id: north-america
+    label: "North America"
+    parent: americas
+  - id: oceania
+    label: "Oceania / Pacific"
+  - id: australia
+    label: "Australia"
+    parent: oceania

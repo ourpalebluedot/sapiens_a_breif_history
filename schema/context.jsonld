@@ -1,0 +1,108 @@
+{
+  "@context": {
+    "@version": 1.1,
+
+    "comment": "JSON-LD context for the Sapiens Knowledge Graph. All graph nodes should reference this context.",
+
+    "kg": "https://github.com/ourpalebluedot/sapiens_a_breif_history/schema#",
+    "schema": "https://schema.org/",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "wd": "http://www.wikidata.org/entity/",
+    "wdt": "http://www.wikidata.org/prop/direct/",
+
+    "id": "@id",
+    "type": "@type",
+
+    "name":           { "@id": "schema:name" },
+    "aliases":        { "@id": "schema:alternateName", "@container": "@set" },
+    "description":    { "@id": "schema:description" },
+    "sources":        { "@id": "kg:sources", "@container": "@set" },
+    "confidence":     { "@id": "kg:confidence" },
+    "tags":           { "@id": "schema:keywords", "@container": "@set" },
+
+    "temporal_range": { "@id": "kg:temporalRange", "@type": "@json" },
+    "date":           { "@id": "kg:date", "@type": "@json" },
+
+    "location":           { "@id": "schema:location" },
+    "geo_point":          { "@id": "schema:GeoCoordinates", "@type": "@json" },
+    "geo_polygon":        { "@id": "geo:hasGeometry", "@type": "@json" },
+    "geo_region":         { "@id": "kg:geoRegion" },
+    "route_geo":          { "@id": "kg:routeGeometry", "@type": "@json" },
+    "elevation_m":        { "@id": "schema:elevation" },
+
+    "population_est":     { "@id": "kg:populationEstimate", "@type": "xsd:integer" },
+    "social_structure":   { "@id": "kg:socialStructure" },
+    "primary_subsistence":{ "@id": "kg:primarySubsistence" },
+    "writing_system":     { "@id": "kg:writingSystem" },
+    "successor_to":       { "@id": "kg:successorTo", "@container": "@set" },
+    "contemporaries":     { "@id": "kg:contemporaries", "@container": "@set" },
+    "parent_civilization":{ "@id": "kg:parentCivilization" },
+    "mobility":           { "@id": "kg:mobility" },
+
+    "participants":       { "@id": "kg:participants", "@container": "@set" },
+    "outcomes":           { "@id": "kg:outcomes", "@container": "@set" },
+    "origin":             { "@id": "kg:origin" },
+    "destination":        { "@id": "kg:destination" },
+    "cause":              { "@id": "kg:cause" },
+    "cultures_in_contact":{ "@id": "kg:culturesInContact", "@container": "@set" },
+    "contact_type":       { "@id": "kg:contactType" },
+    "founded_entity":     { "@id": "kg:foundedEntity" },
+    "collapsed_entity":   { "@id": "kg:collapsedEntity" },
+    "collapse_type":      { "@id": "kg:collapseType" },
+    "revolution_type":    { "@id": "kg:revolutionType" },
+    "spread_from":        { "@id": "kg:spreadFrom" },
+    "spread_to":          { "@id": "kg:spreadTo", "@container": "@set" },
+
+    "invented_date":      { "@id": "kg:inventedDate", "@type": "@json" },
+    "invented_by":        { "@id": "kg:inventedBy" },
+    "invented_at":        { "@id": "kg:inventedAt" },
+    "category":           { "@id": "kg:category" },
+
+    "idea_type":          { "@id": "kg:ideaType" },
+    "originated_in":      { "@id": "kg:originatedIn" },
+    "date_emerged":       { "@id": "kg:dateEmerged", "@type": "@json" },
+    "adherents":          { "@id": "kg:adherents", "@container": "@set" },
+
+    "birth_date":         { "@id": "schema:birthDate" },
+    "death_date":         { "@id": "schema:deathDate" },
+    "birth_place":        { "@id": "schema:birthPlace" },
+    "associated_with":    { "@id": "kg:associatedWith", "@container": "@set" },
+    "wikidata_id":        { "@id": "owl:sameAs" },
+    "roles":              { "@id": "kg:roles", "@container": "@set" },
+
+    "site_type":          { "@id": "kg:siteType" },
+    "excavated":          { "@id": "kg:excavated", "@type": "xsd:boolean" },
+    "dating_method":      { "@id": "kg:datingMethod" },
+
+    "edges": {
+      "@id": "kg:edges",
+      "@container": "@set"
+    },
+    "edge_type":          { "@id": "kg:edgeType" },
+    "source_node":        { "@id": "kg:sourceNode" },
+    "target_node":        { "@id": "kg:targetNode" },
+    "mechanism":          { "@id": "kg:mechanism" },
+    "goods":              { "@id": "kg:goods", "@container": "@set" },
+
+    "Entity":             { "@id": "kg:Entity" },
+    "Place":              { "@id": "kg:Place" },
+    "Site":               { "@id": "kg:Site" },
+    "Region":             { "@id": "kg:Region" },
+    "Collective":         { "@id": "kg:Collective" },
+    "Civilization":       { "@id": "kg:Civilization" },
+    "Culture":            { "@id": "kg:Culture" },
+    "Band":               { "@id": "kg:Band" },
+    "Event":              { "@id": "kg:Event" },
+    "MigrationEvent":     { "@id": "kg:MigrationEvent" },
+    "ContactEvent":       { "@id": "kg:ContactEvent" },
+    "FoundingEvent":      { "@id": "kg:FoundingEvent" },
+    "CollapseEvent":      { "@id": "kg:CollapseEvent" },
+    "RevolutionEvent":    { "@id": "kg:RevolutionEvent" },
+    "Technology":         { "@id": "kg:Technology" },
+    "Idea":               { "@id": "kg:Idea" },
+    "Person":             { "@id": "kg:Person" }
+  }
+}
