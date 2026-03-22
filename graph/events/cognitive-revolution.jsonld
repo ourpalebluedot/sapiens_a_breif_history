@@ -1,0 +1,54 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:cognitive-revolution",
+      "type": "RevolutionEvent",
+      "name": "The Cognitive Revolution",
+      "aliases": ["Behavioral Modernity", "Upper Paleolithic Revolution", "Great Leap Forward"],
+      "description": "Roughly 70,000 years ago, Homo sapiens underwent a transformation that no other animal had ever experienced: the ability to think and communicate in entirely new ways. Where other animals could signal danger or desire, sapiens could gossip, trade in abstractions, and — most crucially — believe in things that existed only in their minds. This capacity for 'inter-subjective fiction' (shared myths, gods, nations, money) allowed strangers to cooperate in unlimited numbers. It is the most important threshold in human history: the point at which biology handed the baton to culture. E.O. Wilson would frame this as the moment eusociality in humans reached its full expression — the superorganism of language-mediated shared belief.",
+      "date": { "start": -70000, "end": -60000 },
+      "location": {
+        "geo_point": { "lat": -2.0, "lng": 37.0 },
+        "geo_region": "kg:east-africa",
+        "note": "Earliest evidence from Blombos Cave (South Africa) and East African sites, though spread was global"
+      },
+      "revolution_type": "cognitive",
+      "transition_type": "phase_transition",
+      "selection_driver": "cognitive",
+      "spread_from": "kg:east-africa",
+      "participants": ["kg:homo-sapiens-early"],
+      "outcomes": [
+        "kg:out-of-africa-migration",
+        "kg:symbolic-art-emergence",
+        "kg:long-distance-trade-paleolithic"
+      ],
+      "confidence": "medium",
+      "sources": [
+        "src:harari-sapiens-2011",
+        "src:klein-dawn-human-culture",
+        "src:henshilwood-blombos-2002",
+        "src:wilson-social-conquest-2012"
+      ],
+      "tags": ["cognitive", "language", "symbolic-thought", "behavioral-modernity", "paleolithic"],
+      "edges": [
+        {
+          "edge_type": "ecological_dependency",
+          "source_node": "kg:cognitive-revolution",
+          "target_node": "kg:ecosystem-east-african-savanna",
+          "sources": ["src:wilson-social-conquest-2012"],
+          "note": "Wilson (The Social Conquest of Earth, Ch. 7): the mosaic of savanna and woodland in East Africa created the ecological pressure — foraging in open ground requiring group coordination — that selected for language-mediated social cognition."
+        },
+        {
+          "edge_type": "convergent_with",
+          "source_node": "kg:cognitive-revolution",
+          "target_node": "kg:maya-civilization",
+          "trait": "astronomical observation and calendar systems",
+          "selection_pressure": "agricultural timing and ritual coordination",
+          "sources": ["src:wilson-social-conquest-2012"],
+          "note": "Example of convergent cultural evolution: independent development of precision astronomical tracking under analogous selection pressures for agricultural and ritual coordination."
+        }
+      ]
+    }
+  ]
+}

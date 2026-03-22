@@ -1,0 +1,367 @@
+# ============================================================
+# BIBLIOGRAPHY / PROVENANCE REGISTRY
+# ============================================================
+# Every source used in the knowledge graph is registered here.
+# Node files reference sources by their 'id' field.
+# Sources should have at minimum: id, type, and title.
+# DOI or URL is required for medium/high confidence sources.
+# ============================================================
+
+meta:
+  version: "0.1.0"
+  description: >
+    Canonical source registry for the Sapiens Knowledge Graph.
+    Add new sources here before referencing them in node files.
+
+sources:
+
+  # ── BOOKS ──────────────────────────────────────────────────
+
+  - id: src:harari-sapiens-2011
+    type: book
+    title: "Sapiens: A Brief History of Humankind"
+    author: "Yuval Noah Harari"
+    year: 2011
+    publisher: "Harvill Secker"
+    isbn: "978-0062316097"
+    confidence_boost: medium
+    note: "Primary narrative framing for this graph."
+
+  - id: src:diamond-guns-germs-steel-1997
+    type: book
+    title: "Guns, Germs, and Steel: The Fates of Human Societies"
+    author: "Jared Diamond"
+    year: 1997
+    publisher: "W.W. Norton"
+    isbn: "978-0393317558"
+    doi: null
+
+  - id: src:wilson-sociobiology-1975
+    type: book
+    title: "Sociobiology: The New Synthesis"
+    author: "Edward O. Wilson"
+    year: 1975
+    publisher: "Harvard University Press"
+    isbn: "978-0674002357"
+    confidence_boost: medium
+    note: "Sociobiological substrate. Ch. 5 defines the social scale (band → empire) used in social_structure_type."
+
+  - id: src:wilson-on-human-nature-1978
+    type: book
+    title: "On Human Nature"
+    author: "Edward O. Wilson"
+    year: 1978
+    publisher: "Harvard University Press"
+    isbn: "978-0674634411"
+    confidence_boost: medium
+    note: "Pulitzer Prize. Biological basis of aggression, religion, sex, altruism. Source for honest_signal concept."
+
+  - id: src:lumsden-wilson-genes-mind-culture-1981
+    type: book
+    title: "Genes, Mind and Culture: The Coevolutionary Process"
+    author: "Charles J. Lumsden and Edward O. Wilson"
+    year: 1981
+    publisher: "Harvard University Press"
+    isbn: "978-9812562715"
+    confidence_boost: high
+    note: "Defines 'culturgen' and epigenetic rules. Primary source for EpigeneticRule node type and abstraction_level property."
+
+  - id: src:lumsden-wilson-promethean-fire-1983
+    type: book
+    title: "Promethean Fire: Reflections on the Origin of Mind"
+    author: "Charles J. Lumsden and Edward O. Wilson"
+    year: 1983
+    publisher: "Harvard University Press"
+    isbn: "978-0674715806"
+    note: "Accessible treatment of gene-culture coevolution. Good source for deep research prompts on EpigeneticRule nodes."
+
+  - id: src:wilson-consilience-1998
+    type: book
+    title: "Consilience: The Unity of Knowledge"
+    author: "Edward O. Wilson"
+    year: 1998
+    publisher: "Knopf"
+    isbn: "978-0679450771"
+    confidence_boost: medium
+    note: "Epistemological foundation for this project. Ch. 6–7 on epigenetic rules and the humanities."
+
+  - id: src:wilson-social-conquest-2012
+    type: book
+    title: "The Social Conquest of Earth"
+    author: "Edward O. Wilson"
+    year: 2012
+    publisher: "Liveright"
+    isbn: "978-0871404138"
+    confidence_boost: high
+    note: "Multilevel selection, eusociality, convergent evolution. Most directly relevant to graph design. Source for selection_regime and convergent_with edge."
+
+  - id: src:wilson-meaning-of-human-existence-2014
+    type: book
+    title: "The Meaning of Human Existence"
+    author: "Edward O. Wilson"
+    year: 2014
+    publisher: "Liveright"
+    isbn: "978-0871401007"
+
+  - id: src:oppenheimer-real-eve-2003
+    type: book
+    title: "The Real Eve: Modern Man's Journey Out of Africa"
+    author: "Stephen Oppenheimer"
+    year: 2003
+    publisher: "Carroll & Graf"
+    isbn: "978-0786711925"
+
+  - id: src:stringer-origin-species-2011
+    type: book
+    title: "The Origin of Our Species"
+    author: "Chris Stringer"
+    year: 2011
+    publisher: "Allen Lane"
+    isbn: "978-1846140136"
+
+  - id: src:postgate-early-mesopotamia-1992
+    type: book
+    title: "Early Mesopotamia: Society and Economy at the Dawn of History"
+    author: "J.N. Postgate"
+    year: 1992
+    publisher: "Routledge"
+    isbn: "978-0415110327"
+
+  - id: src:van-de-mieroop-history-ancient-near-east-2007
+    type: book
+    title: "A History of the Ancient Near East ca. 3000–323 BC"
+    author: "Marc Van De Mieroop"
+    year: 2007
+    publisher: "Blackwell"
+    isbn: "978-1405149112"
+
+  - id: src:kenoyer-ancient-cities-indus-1998
+    type: book
+    title: "Ancient Cities of the Indus Valley Civilization"
+    author: "Jonathan Mark Kenoyer"
+    year: 1998
+    publisher: "Oxford University Press"
+    isbn: "978-0195779868"
+
+  - id: src:possehl-indus-age-1999
+    type: book
+    title: "Indus Age: The Beginnings"
+    author: "Gregory Possehl"
+    year: 1999
+    publisher: "University of Pennsylvania Press"
+    isbn: "978-0812235173"
+
+  - id: src:wright-ancient-indus-2010
+    type: book
+    title: "The Ancient Indus: Urbanism, Economy, and Society"
+    author: "Rita P. Wright"
+    year: 2010
+    publisher: "Cambridge University Press"
+    isbn: "978-0521574662"
+
+  - id: src:shaw-oxford-history-ancient-egypt-2000
+    type: book
+    title: "The Oxford History of Ancient Egypt"
+    author: "Ian Shaw (ed.)"
+    year: 2000
+    publisher: "Oxford University Press"
+    isbn: "978-0192804587"
+
+  - id: src:kemp-ancient-egypt-anatomy-2006
+    type: book
+    title: "Ancient Egypt: Anatomy of a Civilization"
+    author: "Barry J. Kemp"
+    year: 2006
+    publisher: "Routledge"
+    isbn: "978-0415235495"
+
+  - id: src:sharer-traxler-ancient-maya-2006
+    type: book
+    title: "The Ancient Maya (6th edition)"
+    author: "Robert J. Sharer and Loa P. Traxler"
+    year: 2006
+    publisher: "Stanford University Press"
+    isbn: "978-0804748179"
+
+  - id: src:martin-grube-chronicles-maya-kings-2000
+    type: book
+    title: "Chronicle of the Maya Kings and Queens"
+    author: "Simon Martin and Nikolai Grube"
+    year: 2000
+    publisher: "Thames & Hudson"
+    isbn: "978-0500287262"
+
+  - id: src:coe-maya-2011
+    type: book
+    title: "The Maya (8th edition)"
+    author: "Michael D. Coe"
+    year: 2011
+    publisher: "Thames & Hudson"
+    isbn: "978-0500289020"
+
+  - id: src:loewe-cambridge-history-china-1986
+    type: book
+    title: "The Cambridge History of China, Vol. 1: The Ch'in and Han Empires"
+    author: "Denis Twitchett and Michael Loewe (eds.)"
+    year: 1986
+    publisher: "Cambridge University Press"
+    isbn: "978-0521243278"
+
+  - id: src:hansen-silk-road-2012
+    type: book
+    title: "The Silk Road: A New History"
+    author: "Valerie Hansen"
+    year: 2012
+    publisher: "Oxford University Press"
+    isbn: "978-0195159318"
+
+  - id: src:schmandt-besserat-before-writing-1992
+    type: book
+    title: "Before Writing: From Counting to Cuneiform"
+    author: "Denise Schmandt-Besserat"
+    year: 1992
+    publisher: "University of Texas Press"
+    isbn: "978-0292707573"
+
+  - id: src:houston-first-writing-2004
+    type: book
+    title: "The First Writing: Script Invention as History and Process"
+    author: "Stephen Houston (ed.)"
+    year: 2004
+    publisher: "Cambridge University Press"
+    isbn: "978-0521838610"
+
+  - id: src:van-norden-introduction-confucianism-2011
+    type: book
+    title: "Introduction to Classical Chinese Philosophy"
+    author: "Bryan W. Van Norden"
+    year: 2011
+    publisher: "Hackett"
+    isbn: "978-1603842013"
+
+  - id: src:piperno-origins-agriculture-2011
+    type: journal_article
+    title: "The Origins of Plant Cultivation and Domestication in the New World Tropics"
+    author: "Dolores R. Piperno"
+    year: 2011
+    journal: "Current Anthropology"
+    volume: 52
+    issue: "S4"
+    doi: "10.1086/659998"
+    url: "https://doi.org/10.1086/659998"
+
+  # ── JOURNAL ARTICLES ──────────────────────────────────────
+
+  - id: src:henshilwood-blombos-2002
+    type: journal_article
+    title: "Emergence of Modern Human Behavior: Middle Stone Age Engravings from South Africa"
+    author: "Christopher S. Henshilwood et al."
+    year: 2002
+    journal: "Science"
+    volume: 295
+    issue: 5558
+    doi: "10.1126/science.1067575"
+    url: "https://doi.org/10.1126/science.1067575"
+    confidence_boost: high
+
+  - id: src:klein-dawn-human-culture
+    type: book
+    title: "The Dawn of Human Culture"
+    author: "Richard G. Klein"
+    year: 2002
+    publisher: "Wiley"
+    isbn: "978-0471252528"
+
+  - id: src:bar-yosef-natufian-1998
+    type: journal_article
+    title: "The Natufian Culture in the Levant, Threshold to the Origins of Agriculture"
+    author: "Ofer Bar-Yosef"
+    year: 1998
+    journal: "Evolutionary Anthropology"
+    volume: 6
+    issue: 5
+    doi: "10.1002/(SICI)1520-6505(1998)6:5<159::AID-EVAN4>3.0.CO;2-7"
+
+  - id: src:templeton-ooafrica-2002
+    type: journal_article
+    title: "Out of Africa again and again"
+    author: "Alan R. Templeton"
+    year: 2002
+    journal: "Nature"
+    volume: 416
+    doi: "10.1038/416045a"
+    url: "https://doi.org/10.1038/416045a"
+
+  - id: src:bielenstein-bureaucracy-han-times-1980
+    type: book
+    title: "The Bureaucracy of Han Times"
+    author: "Hans Bielenstein"
+    year: 1980
+    publisher: "Cambridge University Press"
+    isbn: "978-0521225106"
+
+  - id: src:ames-hall-thinking-through-confucius-1987
+    type: book
+    title: "Thinking Through Confucius"
+    author: "David L. Hall and Roger T. Ames"
+    year: 1987
+    publisher: "SUNY Press"
+    isbn: "978-0887065484"
+
+  # ── WIKIDATA ENTITIES ─────────────────────────────────────
+  # These are machine-readable references to Wikidata items.
+  # Use for bootstrapping coordinates and dates.
+
+  - id: src:wikidata-Q208460
+    type: wikidata
+    label: "Out of Africa theory"
+    wikidata_id: "Q208460"
+    url: "https://www.wikidata.org/wiki/Q208460"
+
+  - id: src:wikidata-Q188507
+    type: wikidata
+    label: "Neolithic Revolution"
+    wikidata_id: "Q188507"
+    url: "https://www.wikidata.org/wiki/Q188507"
+
+  - id: src:wikidata-Q11768
+    type: wikidata
+    label: "Mesopotamia"
+    wikidata_id: "Q11768"
+    url: "https://www.wikidata.org/wiki/Q11768"
+
+  - id: src:wikidata-Q42308
+    type: wikidata
+    label: "Maya civilization"
+    wikidata_id: "Q42308"
+    url: "https://www.wikidata.org/wiki/Q42308"
+
+  - id: src:wikidata-Q42523
+    type: wikidata
+    label: "Indus Valley Civilisation"
+    wikidata_id: "Q42523"
+    url: "https://www.wikidata.org/wiki/Q42523"
+
+  - id: src:wikidata-Q7209
+    type: wikidata
+    label: "Han dynasty"
+    wikidata_id: "Q7209"
+    url: "https://www.wikidata.org/wiki/Q7209"
+
+  - id: src:wikidata-Q11355
+    type: wikidata
+    label: "Ancient Egypt"
+    wikidata_id: "Q11355"
+    url: "https://www.wikidata.org/wiki/Q11355"
+
+  - id: src:wikidata-Q1070
+    type: wikidata
+    label: "Writing"
+    wikidata_id: "Q1070"
+    url: "https://www.wikidata.org/wiki/Q1070"
+
+  - id: src:wikidata-Q9581
+    type: wikidata
+    label: "Confucianism"
+    wikidata_id: "Q9581"
+    url: "https://www.wikidata.org/wiki/Q9581"

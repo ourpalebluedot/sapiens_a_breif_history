@@ -1,0 +1,52 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:han-dynasty",
+      "type": "Civilization",
+      "name": "Han Dynasty",
+      "aliases": ["Han China", "Former Han", "Later Han"],
+      "description": "The Han Dynasty (206 BCE – 220 CE) was the civilisational crucible in which 'being Chinese' was forged. Where the Qin had unified China by force and terror, the Han unified it by culture — by establishing a Confucian bureaucracy, standardising weights and measures, opening the Silk Road westward, and producing the historical, philosophical, and literary canon that defined East Asian civilisation for two millennia. At its height, the Han Empire was roughly contemporaneous with the Roman Empire and comparable in population and territorial scale. Chinese people today still call themselves 'Han ren' — people of Han. For E.O. Wilson, the Han case is instructive: Confucianism functions as a secular religion that encodes prosocial behaviours (filial piety, hierarchical deference, educational meritocracy) with an evolutionary logic that promoted group cohesion at massive scale. For Harari, the Han bureaucracy is one of history's most durable inter-subjective fictions: the idea that educated men should govern by virtue of examination, not birth.",
+      "temporal_range": { "start": -206, "end": 220 },
+      "geographic_core": {
+        "geo_point": { "lat": 34.3, "lng": 108.9 },
+        "geo_region": "kg:east-asia",
+        "note": "Core: Yellow River and Yangtze River basins. Extended into Central Asia, Korea, and northern Vietnam."
+      },
+      "population_est": 60000000,
+      "social_structure": "empire",
+      "primary_subsistence": "agriculture",
+      "writing_system": "Classical Chinese (logographic)",
+      "successor_to": ["kg:qin-dynasty", "kg:warring-states-period"],
+      "contemporaries": [
+        "kg:roman-empire",
+        "kg:parthian-empire",
+        "kg:kushite-kingdom",
+        "kg:maya-civilization"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:loewe-cambridge-history-china-1986",
+        "src:bielenstein-bureaucracy-han-times-1980",
+        "src:wikidata-Q7209"
+      ],
+      "tags": ["china", "han", "east-asia", "confucianism", "silk-road", "bureaucracy", "empire", "iron-age"],
+      "edges": [
+        {
+          "edge_type": "traded_with",
+          "source_node": "kg:han-dynasty",
+          "target_node": "kg:roman-empire",
+          "goods": ["silk", "spices", "glass", "gold"],
+          "sources": ["src:hansen-silk-road-2012"]
+        },
+        {
+          "edge_type": "influenced",
+          "source_node": "kg:han-dynasty",
+          "target_node": "kg:korean-three-kingdoms",
+          "mechanism": "diffusion | writing | Buddhism",
+          "sources": ["src:loewe-cambridge-history-china-1986"]
+        }
+      ]
+    }
+  ]
+}

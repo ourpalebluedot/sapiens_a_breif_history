@@ -1,0 +1,30 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:invention-of-writing",
+      "type": "Technology",
+      "name": "Writing",
+      "aliases": ["Literacy", "Script", "Written Language"],
+      "description": "Writing is arguably the most consequential technology in human history — not because it allowed people to communicate (speech does that far more efficiently) but because it allowed societies to store information outside human memory, giving institutions a permanence that no spoken tradition could match. The first writing systems emerged not from poets or priests but from accountants. Around 3400 BCE in Sumer, clay tokens used to track grain and livestock gave way to impressions on clay tablets — proto-cuneiform. Within centuries, the system had been abstracted to record language itself. Writing emerged independently at least four times: in Mesopotamia (~3400 BCE), Egypt (~3200 BCE, possibly borrowed), China (~1200 BCE on oracle bones), and Mesoamerica (~900 BCE with Olmec proto-writing). Harari's insight is arresting: writing did not free the human mind; it imposed on it the alien logic of bureaucracy. Wilson would add that the storage of cultural information outside the genome — in text — represents the most dramatic acceleration in cultural evolution since the Cognitive Revolution.",
+      "invented_date": { "point": -3400 },
+      "invented_by": "kg:sumerian-culture",
+      "invented_at": "kg:site-uruk",
+      "category": "communication",
+      "spread_to": [
+        "kg:ancient-egypt",
+        "kg:indus-valley-civilization",
+        "kg:phoenician-civilization",
+        "kg:greek-civilization",
+        "kg:roman-empire"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:schmandt-besserat-before-writing-1992",
+        "src:houston-first-writing-2004",
+        "src:wikidata-Q1070"
+      ],
+      "tags": ["writing", "communication", "literacy", "information", "bureaucracy", "cuneiform", "hieroglyphics"]
+    }
+  ]
+}

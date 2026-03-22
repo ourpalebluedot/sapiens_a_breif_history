@@ -1,0 +1,56 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:mesopotamian-civilization",
+      "type": "Civilization",
+      "name": "Mesopotamian Civilization",
+      "aliases": ["Mesopotamia", "Land Between the Rivers", "Cradle of Civilization"],
+      "description": "Between the Tigris and Euphrates rivers in what is now Iraq and Syria, humans first organised themselves into cities, invented writing, codified law, and built the bureaucratic machinery of the state. Mesopotamia is not a single civilisation but a succession of them — Sumer, Akkad, Babylon, Assyria — each building on and often violently inheriting from the last. What makes this region the anchor of the western knowledge graph is that here, for the first time, anonymous strangers could cooperate at massive scale using impersonal institutions: temples, tax records, contracts, and royal decrees. Harari would note that the invention of writing around 3400 BCE was not primarily for poetry but for accounting — wheat ledgers and debt records. E.O. Wilson would point to the hydraulic agriculture of the floodplains as the ecological foundation that made this superorganism possible.",
+      "temporal_range": { "start": -6000, "end": -539 },
+      "geographic_core": {
+        "geo_point": { "lat": 32.5, "lng": 44.4 },
+        "geo_region": "kg:west-asia",
+        "note": "Core: lower Tigris-Euphrates valley. Influence extended from Anatolia to the Persian Gulf."
+      },
+      "population_est": 10000000,
+      "social_structure": "state",
+      "primary_subsistence": "agriculture",
+      "writing_system": "Cuneiform",
+      "successor_to": ["kg:ubaid-culture", "kg:natufian-culture"],
+      "contemporaries": [
+        "kg:ancient-egypt",
+        "kg:indus-valley-civilization",
+        "kg:yellow-river-civilization"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:postgate-early-mesopotamia-1992",
+        "src:van-de-mieroop-history-ancient-near-east-2007",
+        "src:wikidata-Q11768"
+      ],
+      "tags": ["mesopotamia", "sumer", "babylon", "writing", "law", "urban", "bronze-age", "west-asia"],
+      "edges": [
+        {
+          "edge_type": "gave_rise_to",
+          "source_node": "kg:mesopotamian-civilization",
+          "target_node": "kg:persian-empire",
+          "sources": ["src:wikidata-Q11768"]
+        },
+        {
+          "edge_type": "influenced",
+          "source_node": "kg:mesopotamian-civilization",
+          "target_node": "kg:ancient-egypt",
+          "mechanism": "trade | diffusion",
+          "sources": ["src:van-de-mieroop-history-ancient-near-east-2007"]
+        },
+        {
+          "edge_type": "adopted",
+          "source_node": "kg:mesopotamian-civilization",
+          "target_node": "kg:agricultural-revolution",
+          "sources": ["src:postgate-early-mesopotamia-1992"]
+        }
+      ]
+    }
+  ]
+}

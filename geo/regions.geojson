@@ -1,0 +1,225 @@
+{
+  "type": "FeatureCollection",
+  "description": "Approximate geographic regions used as bounding references in the Sapiens Knowledge Graph. Polygons are simplified for graph use — not cartographically precise. For site-level precision, embed coordinates directly in node files.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "kg:africa",
+      "properties": {
+        "id": "kg:africa",
+        "label": "Africa",
+        "parent": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-17.5, 37.5], [51.5, 37.5], [51.5, -35.0], [-17.5, -35.0], [-17.5, 37.5]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:east-africa",
+      "properties": {
+        "id": "kg:east-africa",
+        "label": "East Africa",
+        "parent": "kg:africa",
+        "note": "Cradle of Homo sapiens. Key sites: Omo Kibish, Herto, Blombos Cave, Pinnacle Point"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [22.0, 15.0], [51.5, 15.0], [51.5, -12.0], [22.0, -12.0], [22.0, 15.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:north-africa",
+      "properties": {
+        "id": "kg:north-africa",
+        "label": "North Africa",
+        "parent": "kg:africa"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-17.5, 37.5], [36.0, 37.5], [36.0, 20.0], [-17.5, 20.0], [-17.5, 37.5]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:sub-saharan-africa",
+      "properties": {
+        "id": "kg:sub-saharan-africa",
+        "label": "Sub-Saharan Africa",
+        "parent": "kg:africa"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-17.5, 15.0], [51.5, 15.0], [51.5, -35.0], [-17.5, -35.0], [-17.5, 15.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:europe",
+      "properties": {
+        "id": "kg:europe",
+        "label": "Europe",
+        "parent": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-10.0, 71.0], [40.0, 71.0], [40.0, 36.0], [-10.0, 36.0], [-10.0, 71.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:west-asia",
+      "properties": {
+        "id": "kg:west-asia",
+        "label": "West Asia / Levant / Mesopotamia",
+        "parent": "kg:asia",
+        "note": "Fertile Crescent. Primary locus of Agricultural Revolution and earliest writing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [25.0, 40.0], [65.0, 40.0], [65.0, 20.0], [25.0, 20.0], [25.0, 40.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:south-asia",
+      "properties": {
+        "id": "kg:south-asia",
+        "label": "South Asia",
+        "parent": "kg:asia",
+        "note": "Indus Valley Civilization heartland. Modern Pakistan, India, Bangladesh, Sri Lanka."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [60.0, 37.0], [97.0, 37.0], [97.0, 6.0], [60.0, 6.0], [60.0, 37.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:east-asia",
+      "properties": {
+        "id": "kg:east-asia",
+        "label": "East Asia",
+        "parent": "kg:asia",
+        "note": "Yellow River and Yangtze River civilizations. China, Korea, Japan."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [97.0, 53.0], [145.0, 53.0], [145.0, 18.0], [97.0, 18.0], [97.0, 53.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:southeast-asia",
+      "properties": {
+        "id": "kg:southeast-asia",
+        "label": "Southeast Asia",
+        "parent": "kg:asia"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [92.0, 28.0], [141.0, 28.0], [141.0, -10.0], [92.0, -10.0], [92.0, 28.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:central-asia",
+      "properties": {
+        "id": "kg:central-asia",
+        "label": "Central Asia",
+        "parent": "kg:asia",
+        "note": "Silk Road corridor. Steppe migrations."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [50.0, 55.0], [90.0, 55.0], [90.0, 35.0], [50.0, 35.0], [50.0, 55.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:mesoamerica",
+      "properties": {
+        "id": "kg:mesoamerica",
+        "label": "Mesoamerica",
+        "parent": "kg:americas",
+        "note": "Olmec, Maya, Teotihuacan, Aztec. Independent agricultural and writing origins."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-118.0, 23.0], [-77.0, 23.0], [-77.0, 7.0], [-118.0, 7.0], [-118.0, 23.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:south-america",
+      "properties": {
+        "id": "kg:south-america",
+        "label": "South America",
+        "parent": "kg:americas",
+        "note": "Caral, Chavin, Tiwanaku, Wari, Inca."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-82.0, 13.0], [-34.0, 13.0], [-34.0, -55.0], [-82.0, -55.0], [-82.0, 13.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:north-america",
+      "properties": {
+        "id": "kg:north-america",
+        "label": "North America",
+        "parent": "kg:americas",
+        "note": "Includes Mississippian, Ancestral Puebloans, Eastern Woodlands cultures."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-168.0, 72.0], [-52.0, 72.0], [-52.0, 23.0], [-168.0, 23.0], [-168.0, 72.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kg:oceania",
+      "properties": {
+        "id": "kg:oceania",
+        "label": "Oceania / Pacific",
+        "parent": null,
+        "note": "Austronesian expansion. Australia as earliest out-of-Africa destination."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [110.0, 5.0], [180.0, 5.0], [180.0, -47.0], [110.0, -47.0], [110.0, 5.0]
+        ]]
+      }
+    }
+  ]
+}

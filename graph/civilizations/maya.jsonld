@@ -1,0 +1,52 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:maya-civilization",
+      "type": "Civilization",
+      "name": "Maya Civilization",
+      "aliases": ["Classic Maya", "Maya", "Mayan Civilization"],
+      "description": "The Maya developed one of the most intellectually sophisticated civilisations in the Americas entirely independently of the Old World — and the word 'independently' should stop us cold. Across the jungles of Mesoamerica, the Maya arrived at writing, mathematics (including the concept of zero), a calendar more precise than the Julian calendar, complex urban planning, and astronomical observation that tracked Venus to within minutes of accuracy. For E.O. Wilson, the Maya are a crucial case study: a civilisation that achieved genuine complexity through a completely parallel evolutionary path, demonstrating that the cognitive toolkit of Homo sapiens reliably produces similar cultural solutions in isolation. For Harari, the Maya are a reminder that the stories humans tell — about time, gods, blood sacrifice, and royal lineage — are every bit as 'real' as the institutions of Babylon or Rome, because enough people believed them completely.",
+      "temporal_range": { "start": -2000, "end": 1697 },
+      "geographic_core": {
+        "geo_point": { "lat": 17.0, "lng": -89.0 },
+        "geo_region": "kg:mesoamerica",
+        "note": "Core: Yucatan Peninsula, Guatemala highlands and lowlands, Belize, western Honduras and El Salvador."
+      },
+      "population_est": 2000000,
+      "social_structure": "state",
+      "primary_subsistence": "agriculture",
+      "writing_system": "Maya hieroglyphics",
+      "successor_to": ["kg:archaic-mesoamerican-cultures", "kg:olmec-civilization"],
+      "contemporaries": [
+        "kg:roman-empire",
+        "kg:han-dynasty",
+        "kg:gupta-empire",
+        "kg:axum-kingdom"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:sharer-traxler-ancient-maya-2006",
+        "src:martin-grube-chronicles-maya-kings-2000",
+        "src:coe-maya-2011",
+        "src:wikidata-Q42308"
+      ],
+      "tags": ["maya", "mesoamerica", "americas", "writing", "astronomy", "calendar", "zero", "classic-period"],
+      "edges": [
+        {
+          "edge_type": "preceded_by",
+          "source_node": "kg:maya-civilization",
+          "target_node": "kg:olmec-civilization",
+          "sources": ["src:coe-maya-2011"]
+        },
+        {
+          "edge_type": "traded_with",
+          "source_node": "kg:maya-civilization",
+          "target_node": "kg:teotihuacan",
+          "goods": ["obsidian", "jade", "cacao", "feathers"],
+          "sources": ["src:sharer-traxler-ancient-maya-2006"]
+        }
+      ]
+    }
+  ]
+}

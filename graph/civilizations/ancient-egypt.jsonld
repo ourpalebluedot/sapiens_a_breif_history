@@ -1,0 +1,37 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:ancient-egypt",
+      "type": "Civilization",
+      "name": "Ancient Egypt",
+      "aliases": ["Kemet", "Land of the Pharaohs", "Two Lands"],
+      "description": "Ancient Egypt is the longest-running political entity in human history — roughly 3,000 years of continuous, recognisable state organisation along the Nile, from the unification of Upper and Lower Egypt around 3100 BCE to Cleopatra's death in 30 BCE. Its durability was not accidental: the Nile's annual flood cycle was among the most predictable agricultural systems on Earth, and the desert borders on either side created a natural fortress that no other Bronze Age civilisation enjoyed. The result was a civilisation that could afford conservatism — the artistic canon barely changed for centuries. Yet Egypt was never isolated. It traded aggressively with Nubia and Punt, colonised Canaan, borrowed and exported ideas across the Mediterranean. For E.O. Wilson, Egypt demonstrates how ecological predictability can produce social rigidity as an adaptive strategy. For Harari, it is a master class in the power of collective fiction: the pharaoh was literally a god, and for three millennia enough people believed this fiction — farmers, soldiers, priests — to build pyramids with their labour.",
+      "temporal_range": { "start": -3100, "end": -30 },
+      "geographic_core": {
+        "geo_point": { "lat": 26.0, "lng": 30.8 },
+        "geo_region": "kg:north-africa",
+        "note": "Core: Nile Valley and Delta. Control extended into Nubia (south), Canaan (northeast), and Libya (west)."
+      },
+      "population_est": 7500000,
+      "social_structure": "state",
+      "primary_subsistence": "agriculture",
+      "writing_system": "Egyptian hieroglyphics | Hieratic | Demotic",
+      "successor_to": ["kg:predynastic-egypt", "kg:naqada-culture"],
+      "contemporaries": [
+        "kg:mesopotamian-civilization",
+        "kg:indus-valley-civilization",
+        "kg:nubian-kingdoms",
+        "kg:minoan-civilization"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:shaw-oxford-history-ancient-egypt-2000",
+        "src:kemp-ancient-egypt-anatomy-2006",
+        "src:wikidata-Q11768",
+        "src:wikidata-Q11355"
+      ],
+      "tags": ["egypt", "pharaoh", "nile", "africa", "pyramid", "hieroglyphics", "bronze-age", "mediterranean"]
+    }
+  ]
+}

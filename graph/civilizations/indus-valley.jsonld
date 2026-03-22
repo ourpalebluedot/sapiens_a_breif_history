@@ -1,0 +1,51 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:indus-valley-civilization",
+      "type": "Civilization",
+      "name": "Indus Valley Civilization",
+      "aliases": ["Harappan Civilization", "Indus Civilisation", "IVC", "Sindhu-Saraswati Civilization"],
+      "description": "The Indus Valley Civilisation is the great enigma of the ancient world. At its peak around 2500 BCE, it was larger in area than ancient Egypt and Mesopotamia combined — stretching from the Himalayan foothills to the Arabian Sea — and housed perhaps 5 million people in extraordinarily well-planned cities like Mohenjo-daro and Harappa. Its streets ran on a grid. Its buildings had standardised brick sizes. It had indoor plumbing and sophisticated drainage systems that no European city would match for another 3,000 years. And yet: we cannot read its script. We do not know its kings' names. We find almost no evidence of warfare or monumental royal tombs. It collapsed around 1900 BCE, possibly due to climate-driven drought, and left a civilisational ghost that may have shaped the later Vedic traditions we know far better. For Harari and Wilson alike, it poses a humbling question: what other complex human achievements have we lost entirely to the silence of undeciphered writing?",
+      "temporal_range": { "start": -3300, "end": -1300 },
+      "geographic_core": {
+        "geo_point": { "lat": 27.3, "lng": 68.1 },
+        "geo_region": "kg:south-asia",
+        "note": "Core: Indus river system (modern Pakistan and NW India). Extended from Balochistan to Gujarat."
+      },
+      "population_est": 5000000,
+      "social_structure": "state",
+      "primary_subsistence": "agriculture",
+      "writing_system": "Indus script (undeciphered)",
+      "successor_to": ["kg:mehrgarh-culture"],
+      "contemporaries": [
+        "kg:mesopotamian-civilization",
+        "kg:ancient-egypt",
+        "kg:yellow-river-civilization"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:kenoyer-ancient-cities-indus-1998",
+        "src:possehl-indus-age-1999",
+        "src:wright-ancient-indus-2010",
+        "src:wikidata-Q42523"
+      ],
+      "tags": ["indus", "harappa", "mohenjo-daro", "south-asia", "india", "urban", "undeciphered", "bronze-age"],
+      "edges": [
+        {
+          "edge_type": "traded_with",
+          "source_node": "kg:indus-valley-civilization",
+          "target_node": "kg:mesopotamian-civilization",
+          "goods": ["carnelian beads", "lapis lazuli", "cotton textiles", "timber"],
+          "sources": ["src:kenoyer-ancient-cities-indus-1998"]
+        },
+        {
+          "edge_type": "gave_rise_to",
+          "source_node": "kg:indus-valley-civilization",
+          "target_node": "kg:vedic-culture",
+          "sources": ["src:possehl-indus-age-1999"]
+        }
+      ]
+    }
+  ]
+}

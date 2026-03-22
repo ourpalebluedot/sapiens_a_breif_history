@@ -1,0 +1,53 @@
+{
+  "@context": "../../schema/context.jsonld",
+  "@graph": [
+    {
+      "id": "kg:out-of-africa-migration",
+      "type": "MigrationEvent",
+      "name": "Out of Africa Migration",
+      "aliases": ["Recent African Origin", "OOA", "African Exodus"],
+      "description": "Between 70,000 and 50,000 years ago, a small population of anatomically modern Homo sapiens — probably numbering no more than a few thousand individuals — crossed out of Africa, almost certainly through the southern corridor across the Bab-el-Mandeb strait into the Arabian Peninsula. What drove them remains debated: perhaps a supervolcanic winter caused by the Toba eruption (~74,000 BCE) had pushed their African homeland to a breaking point, or perhaps the cognitive revolution simply gave them the curiosity and social tools to expand. Either way, within 40,000 years their descendants had reached Australia, within 15,000 years the Americas. Every non-African human alive today descends from this single founding migration. It is the genetic and cultural root of the entire knowledge graph.",
+      "date": { "start": -70000, "end": -50000 },
+      "origin": "kg:east-africa",
+      "destination": "kg:arabian-peninsula",
+      "route_geo": {
+        "type": "LineString",
+        "coordinates": [
+          [41.0, 11.5],
+          [43.5, 12.5],
+          [45.0, 15.0],
+          [55.0, 23.0]
+        ],
+        "note": "Southern route via Bab-el-Mandeb strait — primary hypothesis. Northern Sinai route also possible."
+      },
+      "population_est": 5000,
+      "cause": "climate | cognitive-revolution | resource-seeking",
+      "participants": ["kg:homo-sapiens-early"],
+      "outcomes": [
+        "kg:migration-to-south-asia",
+        "kg:migration-to-australia",
+        "kg:neanderthal-contact-levant",
+        "kg:migration-to-europe",
+        "kg:migration-to-east-asia"
+      ],
+      "confidence": "high",
+      "sources": [
+        "src:oppenheimer-real-eve-2003",
+        "src:templeton-ooafrica-2002",
+        "src:stringer-origin-species-2011",
+        "src:wilson-social-conquest-2012",
+        "src:wikidata-Q208460"
+      ],
+      "tags": ["migration", "genetics", "paleolithic", "africa", "homo-sapiens", "toba"],
+      "edges": [
+        {
+          "edge_type": "constrained_by",
+          "source_node": "kg:out-of-africa-migration",
+          "target_node": "kg:epigenetic-rule-ingroup-favouritism",
+          "sources": ["src:wilson-social-conquest-2012"],
+          "note": "Wilson (The Social Conquest of Earth, Ch. 12): the tension between within-group altruism and between-group hostility is the engine of population dispersal. Each founding group that left Africa carried the in-group/out-group bias that would drive them to outcompete or displace prior inhabitants — including Neanderthals and Denisovans — wherever they spread."
+        }
+      ]
+    }
+  ]
+}
